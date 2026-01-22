@@ -1,0 +1,5 @@
+# Ignore the app configuration file containing sensitive data
+conf/
+
+# Ignore the property-listing-api file
+property-listing-api
