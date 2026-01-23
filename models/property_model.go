@@ -30,16 +30,15 @@ type GeoInfo struct {
 
 // Property structure
 type Property struct {
-	Amenities              map[string]string `json:"Amenities"`
-	Counts                 Counts            `json:"Counts"`
-	FeatureImage           string            `json:"FeatureImage"`
-	IsPetFriendly          bool              `json:"IsPetFriendly"`
-	MinStay                int               `json:"MinStay"`
-	PropertyName           string            `json:"PropertyName"`
-	PropertySlug           string            `json:"PropertySlug"`
-	PropertyType           string            `json:"PropertyType"`
-	PropertyTypeCategoryId string            `json:"PropertyTypeCategoryId"`
-	RoomSize               float64           `json:"RoomSize"`
+	Amenities     map[string]string `json:"Amenities"`
+	Counts        Counts            `json:"Counts"`
+	FeatureImage  string            `json:"FeatureImage"`
+	IsPetFriendly bool              `json:"IsPetFriendly"`
+	MinStay       int               `json:"MinStay"`
+	PropertyName  string            `json:"PropertyName"`
+	PropertySlug  string            `json:"PropertySlug"`
+	PropertyType  string            `json:"PropertyType"`
+	RoomSize      float64           `json:"RoomSize"`
 }
 
 // Partner structure
@@ -59,4 +58,39 @@ type PropertyResponseStruct struct {
 	GeoInfo   GeoInfo  `json:"GeoInfo"`
 	Property  Property `json:"Property"`
 	Partner   Partner  `json:"Partner"`
+}
+
+// Longitude and Latitude struct
+type LonLat struct {
+	Coordinates []float64 `json:"coordinates"`
+}
+
+// ===== Property Request Structure =====//
+type PropertyRequestStruct struct {
+	Id                   string          `json:"id"`
+	Feed                 int             `json:"feed"`
+	Published            bool            `json:"published"`
+	Categories           string          `json:"categories"` //GeoInfo
+	City                 string          `json:"city"`
+	Country              string          `json:"country"`
+	CountryCode          string          `json:"country_code"`
+	Display              string          `json:"display"`
+	LocationId           string          `json:"location_id"`
+	LonLat               LonLat          `json:"lonlat"`
+	AmenityCategories    []string        `json:"amenity_categories"` // Property
+	BathroomCount        int             `json:"bathroom_count"`
+	BedroomCount         int             `json:"bedroom_count"`
+	OccupancyCount       int             `json:"occupancy"`
+	FeatureImage         string          `json:"feature_image"`
+	PropertyFlags        map[string]bool `json:"property_flags"`
+	MinStay              int             `json:"min_stay"`
+	PropertyName         string          `json:"property_name"`
+	PropertySlug         string          `json:"property_slug"`
+	PropertyType         string          `json:"property_type"`
+	RoomSize             float64         `json:"room_size_sqft"`
+	FeedProviderId       string          `json:"feed_provider_id"` // Partner
+	OwnerId              string          `json:"owner_id"`
+	Archived             []string        `json:"archived"`
+	PropertyTypeCategory string          `json:"property_type_category"`
+	FeedProviderUrl      string          `json:"feed_provider_url"`
 }
