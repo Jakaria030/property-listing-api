@@ -42,10 +42,13 @@ func (c *PropertyController) GetAllProperties() {
 		}
 	}
 
+	// data format for response
+	formatResponseData := utils.FormatPropertyData(requestedProperties)
+
 	// send json response to the client
 	utils.JSONResponse(&c.Controller, http.StatusOK, models.APIResponse{
 		StatusCode: http.StatusOK,
 		Message:    "Data fetched successfully",
-		Data:       requestedProperties,
+		Data:       formatResponseData,
 	})
 }
