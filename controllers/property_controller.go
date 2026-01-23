@@ -2,7 +2,9 @@ package controllers
 
 import (
 	"net/http"
+	"property-listing-api/models"
 	"property-listing-api/services"
+	"property-listing-api/utils"
 
 	beego "github.com/beego/beego/v2/server/web"
 )
@@ -17,20 +19,9 @@ func (c *PropertyController) GetAllProperties() {
 	resp, err := services.PropertyIDs(location)
 
 	if err != nil {
-		c.Ctx.Output.SetStatus(err.StatusCode)
-		c.Data["json"] = map[string]interface{}{
-			"statusCode": err.StatusCode,
-			"message":    err.Err.Error(),
-		}
-		c.ServeJSON()
+		utils.JSONResponse(&c.Controller, err.StatusCode, models.APIResponse{StatusCode: err.StatusCode, Message: err.Err.Error(), Data: nil})
 		return
 	}
 
-	c.Ctx.Output.SetStatus(http.StatusOK)
-	c.Data["json"] = map[string]interface{}{
-		"statusCode": http.StatusOK,
-		"message":    "Data fetched successfully",
-		"data":       resp,
-	}
-	c.ServeJSON()
+	utils.JSONResponse(&c.Controller, http.StatusOK, models.APIResponse{StatusCode: http.StatusOK, Message: "Data fetched successfully", Data: resp})
 }
