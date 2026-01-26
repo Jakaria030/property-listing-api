@@ -59,112 +59,155 @@ A RESTful API built with Go (Golang) and Beego v2 to fetch and manage property l
 - **Headers:** `x-api-key:<your api key>`
 - **Sample Response**:
     
-    ```json
+```json
+{
+"success": true,
+"message": "Data fetched successfully",
+"statusCode": 200,
+"Items": [
     {
-    "statusCode": 200,
-    "message": "Data fetched successfully",
-    "Items": [
-        {
-            "ID": "HA-321703073",
-            "Feed": 12,
-            "Published": true,
-            "GeoInfo": {
-                "Categories": [
-                    {
-                        "Name": "USA",
-                        "Slug": "usa",
-                        "Type": "country",
-                        "Display": [
-                            "usa"
-                        ]
-                    },
-                    {
-                        "Name": "Florida",
-                        "Slug": "usa/florida",
-                        "Type": "state",
-                        "Display": [
-                            "usa",
-                            "florida"
-                        ]
-                    },
-                    {
-                        "Name": "Leesburg",
-                        "Slug": "usa/florida/leesburg",
-                        "Type": "city",
-                        "Display": [
-                            "usa",
-                            "florida",
-                            "leesburg"
-                        ]
-                    },
-                    {
-                        "Name": "Mount Dora",
-                        "Slug": "usa/florida/mount-dora",
-                        "Type": "city",
-                        "Display": [
-                            "usa",
-                            "florida",
-                            "mount-dora"
-                        ]
-                    }
-                ],
-                "City": "Mt Dora",
-                "Country": "USA",
-                "CountryCode": "US",
-                "Display": "Mt Dora, Florida, United States",
-                "LocationID": "8982",
-                "Lat": "-81.633658",
-                "Lng": "28.800514",
-                "Slug": "usa/florida/mount-dora"
-            },
-            "Property": {
-                "Amenities": {
-                    "1": "Air Conditioner",
-                    "10": "Accessibility",
-                    "11": "Security/Safety",
-                    "12": "Sports/Activities",
-                    "13": "Wellness Facilities",
-                    "14": "Fireplace/Heating",
-                    "15": "Entertainment",
-                    "16": "Barbecue/Outdoor Cooking",
-                    "2": "Balcony/Terrace",
-                    "3": "Bedding/Linens",
-                    "4": "Child Friendly",
-                    "5": "Internet",
-                    "6": "Kitchen",
-                    "7": "Parking",
-                    "8": "Pet Friendly",
-                    "9": "TV"
+        "ID": "HA-321703073",
+        "Feed": 12,
+        "Published": true,
+        "GeoInfo": {
+            "Categories": [
+                {
+                    "Name": "USA",
+                    "Slug": "usa",
+                    "Type": "country",
+                    "Display": [
+                        "usa"
+                    ]
                 },
-                "Counts": {
-                    "Bedroom": 1,
-                    "Bathroom": 1,
-                    "Occupancy": 2
+                {
+                    "Name": "Florida",
+                    "Slug": "usa/florida",
+                    "Type": "state",
+                    "Display": [
+                        "usa",
+                        "florida"
+                    ]
                 },
-                "FeatureImage": "quaint-private-cottage-i-us-mt-dora-ha-321703073-0.jpg",
-                "IsPetFriendly": true,
-                "MinStay": 1,
-                "PropertyName": "Quaint Private Cottage in Residential Mount Dora - 1/2 mile from downtown",
-                "PropertySlug": "quaint-private-cottage-in-residential-mount-dora-1-2-mile-from-downtown",
-                "PropertyType": "Cottage",
-                "RoomSize": 500
-            },
-            "Partner": {
-                "ID": "703073",
-                "OwnerID": "33489296",
-                "Archived": [
-                    "VRBO"
-                ],
-                "PropertyType": "Cottage",
-                "URL": "https://www.vrbo.com/search?selected=33489296&regionId=8982"
-            }
+                {
+                    "Name": "Leesburg",
+                    "Slug": "usa/florida/leesburg",
+                    "Type": "city",
+                    "Display": [
+                        "usa",
+                        "florida",
+                        "leesburg"
+                    ]
+                },
+                {
+                    "Name": "Mount Dora",
+                    "Slug": "usa/florida/mount-dora",
+                    "Type": "city",
+                    "Display": [
+                        "usa",
+                        "florida",
+                        "mount-dora"
+                    ]
+                }
+            ],
+            "City": "Mt Dora",
+            "Country": "USA",
+            "CountryCode": "US",
+            "Display": "Mt Dora, Florida, United States",
+            "LocationID": "8982",
+            "Lat": "-81.633658",
+            "Lng": "28.800514",
+            "Slug": "usa/florida/mount-dora"
         },
-        ...
-        ]
-    }
-    ```
+        "Property": {
+            "Amenities": {
+                "1": "Air Conditioner",
+                "10": "Accessibility",
+                "11": "Security/Safety",
+                "12": "Sports/Activities",
+                "13": "Wellness Facilities",
+                "14": "Fireplace/Heating",
+                "15": "Entertainment",
+                "16": "Barbecue/Outdoor Cooking",
+                "2": "Balcony/Terrace",
+                "3": "Bedding/Linens",
+                "4": "Child Friendly",
+                "5": "Internet",
+                "6": "Kitchen",
+                "7": "Parking",
+                "8": "Pet Friendly",
+                "9": "TV"
+            },
+            "Counts": {
+                "Bedroom": 1,
+                "Bathroom": 1,
+                "Occupancy": 2
+            },
+            "FeatureImage": "quaint-private-cottage-i-us-mt-dora-ha-321703073-0.jpg",
+            "IsPetFriendly": true,
+            "MinStay": 1,
+            "PropertyName": "Quaint Private Cottage in Residential Mount Dora - 1/2 mile from downtown",
+            "PropertySlug": "quaint-private-cottage-in-residential-mount-dora-1-2-mile-from-downtown",
+            "PropertyType": "Cottage",
+            "RoomSize": 500
+        },
+        "Partner": {
+            "ID": "703073",
+            "OwnerID": "33489296",
+            "Archived": [
+                "VRBO"
+            ],
+            "PropertyType": "Cottage",
+            "URL": "https://www.vrbo.com/search?selected=33489296&regionId=8982"
+        }
+    },
+    ...
+    ]
+}
+```
 
 
+
+### **2. Some Error Responses**
+
+```json
+{
+    "success": false,
+    "statusCode": 401,
+    "message": "Unauthorized: invalid API key"
+}
+```
+
+```json
+{
+    "success": false,
+    "message": "Location parameter is required",
+    "statusCode": 400
+}
+```
+
+```json
+{
+    "success": false,
+    "message": "Items query parameter is required and must be true",
+    "statusCode": 400
+}
+```
+
+```json
+{
+    "success": false,
+    "message": "Invalid API configuration",
+    "statusCode": 500
+}
+```
+
+```json
+{
+    "success": false,
+    "message": "Failed to fetch data from API",
+    "statusCode": 502
+}
+```
 
 ## Getting Started
 Follow these steps to set up and run the project locally:
