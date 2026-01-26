@@ -26,8 +26,8 @@ A RESTful API built with Go (Golang) and Beego v2 to fetch and manage property l
 
 ## 📂 Project Structure
 ```bash
-property-listing-api
-|────conf  
+property-listing-api  
+│────conf  
 │       └── app.conf  
 ├──── controllers/  
 │       └── error_controller.go  
