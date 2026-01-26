@@ -25,7 +25,8 @@ A RESTful API built with Go (Golang) and Beego v2 to fetch and manage property l
 
 
 ## 📂 Project Structure
-.  
+```bash
+property-listing-api
 |────conf  
 │       └── app.conf  
 ├──── controllers/  
@@ -49,7 +50,7 @@ A RESTful API built with Go (Golang) and Beego v2 to fetch and manage property l
 ├──── .gitignore  
 ├──── main.go  
 └──── README.md  
-
+```
 
 
 ### **1. Get Properties By Location**
@@ -232,3 +233,7 @@ Follow these steps to set up and run the project locally:
    ```bash
    bee run
    ```
+
+## Additional Resources
+- [Go Documentation](https://go.dev/doc/)
+- [Beego Documentation](https://mehedimk.github.io/Beego/docs/install/bee.html)
