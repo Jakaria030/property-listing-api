@@ -1,6 +1,8 @@
 package middlewares
 
 import (
+	"net/http"
+
 	beego "github.com/beego/beego/v2/server/web"
 	"github.com/beego/beego/v2/server/web/context"
 )
@@ -10,11 +12,10 @@ func VerifyToken(c *context.Context) {
 	xApiKey := c.Input.Header("x-api-key")
 
 	if xApiKey == "" || xApiKey != apiKey {
-		c.Output.SetStatus(401)
+		c.Output.SetStatus(http.StatusUnauthorized)
 		c.Output.JSON(map[string]interface{}{
-			"statusCode": 401,
+			"statusCode": http.StatusUnauthorized,
 			"message":    "Unauthorized: invalid API key",
-			"Items":      nil,
 		}, false, false)
 	}
 }
