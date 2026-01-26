@@ -1,10 +1,12 @@
 package controllers
 
 import (
+	"fmt"
 	"net/http"
 	"property-listing-api/models"
 	"property-listing-api/services"
 	"property-listing-api/utils"
+	"sync"
 
 	beego "github.com/beego/beego/v2/server/web"
 )
@@ -35,17 +37,33 @@ func (c *PropertyController) GetAllProperties() {
 		return
 	}
 
-	// call Properties function by id and store detail in
-	var requestedProperties []models.PropertyRequestStruct
-	for _, id := range ids {
-		property, err := services.Properties(id)
-
-		if err != nil {
-			requestedProperties = append(requestedProperties, models.PropertyRequestStruct{Id: id})
-		} else {
-			requestedProperties = append(requestedProperties, property)
-		}
+	if len(ids) == 0 {
+		utils.JSONResponse(&c.Controller, 200, models.APIResponse{StatusCode: 200, Message: fmt.Sprintf("No data found for the location: %s", location), Data: nil})
+		return
 	}
+
+	// conrurrent property fetch api call
+	requestedProperties := make([]models.PropertyRequestStruct, len(ids))
+	var wg sync.WaitGroup
+
+	for index, id := range ids {
+		wg.Add(1)
+
+		go func(id string) {
+			defer wg.Done()
+
+			property, err := services.Property(id)
+
+			if err != nil {
+				requestedProperties[index] = models.PropertyRequestStruct{Id: id}
+			} else {
+				requestedProperties[index] = property
+			}
+
+		}(id)
+	}
+
+	wg.Wait()
 
 	// data format for response
 	formatResponseData := utils.FormatPropertyData(requestedProperties)

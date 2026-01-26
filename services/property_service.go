@@ -11,7 +11,7 @@ import (
 )
 
 // Fetch property details by id
-func Properties(id string) (models.PropertyRequestStruct, *utils.APIError) {
+func Property(id string) (models.PropertyRequestStruct, *utils.APIError) {
 	// base api url get from app config
 	api, err := beego.AppConfig.String("api")
 	if err != nil {
