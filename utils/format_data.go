@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"property-listing-api/models"
+	"strconv"
 )
 
 // format property data to send response
@@ -11,7 +12,7 @@ func FormatPropertyData(items []models.PropertyRequestStruct) []models.PropertyR
 	var formattedData []models.PropertyResponseStruct
 
 	for _, item := range items {
-		categories := convertStringToJSON(item.Categories)
+		categories := categoriesStringToJSON(item.Categories)
 
 		// Formatting PropertyResponseStruct
 		propertyResponse := models.PropertyResponseStruct{
@@ -30,7 +31,7 @@ func FormatPropertyData(items []models.PropertyRequestStruct) []models.PropertyR
 				Slug:        categories[len(categories)-1].Slug,
 			},
 			Property: models.Property{
-				Amenities: map[string]string{}, // You may need to map AmenityCategories to map if needed
+				Amenities: amenitiesSliceToMap(item.AmenityCategories),
 				Counts: models.Counts{
 					Bedroom:   item.BedroomCount,
 					Bathroom:  item.BathroomCount,
@@ -61,7 +62,8 @@ func FormatPropertyData(items []models.PropertyRequestStruct) []models.PropertyR
 	return formattedData
 }
 
-func convertStringToJSON(str string) []models.Categories {
+// categories string to json convert
+func categoriesStringToJSON(str string) []models.Categories {
 	var categories []models.Categories
 
 	if err := json.Unmarshal([]byte(str), &categories); err != nil {
@@ -69,4 +71,15 @@ func convertStringToJSON(str string) []models.Categories {
 	}
 
 	return categories
+}
+
+// aminity categories convert []string to map[string]string
+func amenitiesSliceToMap(amenitiesSlice []string) map[string]string {
+	amenities := make(map[string]string)
+
+	for indx, amenity := range amenitiesSlice {
+		amenities[strconv.Itoa(indx+1)] = amenity
+	}
+
+	return amenities
 }
