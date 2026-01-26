@@ -19,26 +19,26 @@ func (c *PropertyController) GetAllProperties() {
 	// grab location and check exist
 	location := c.Ctx.Input.Param(":location")
 	if location == "" {
-		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{StatusCode: http.StatusBadRequest, Message: "Location parameter is required"})
+		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{Success: false, Message: "Location parameter is required", StatusCode: http.StatusBadRequest})
 		return
 	}
 
 	// check items query parameter is true or not
 	items, itemErr := c.GetBool("items")
 	if itemErr != nil || items != true {
-		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{StatusCode: http.StatusBadRequest, Message: "Items query parameter is required and must be true"})
+		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{Success: false, Message: "Items query parameter is required and must be true", StatusCode: http.StatusBadRequest})
 		return
 	}
 
 	// call PropertyIDs function
 	ids, err := services.PropertyIDs(location)
 	if err != nil {
-		utils.JSONResponse(&c.Controller, err.StatusCode, models.APIResponse{StatusCode: err.StatusCode, Message: err.Err.Error()})
+		utils.JSONResponse(&c.Controller, err.StatusCode, models.APIResponse{Success: false, Message: err.Err.Error(), StatusCode: err.StatusCode})
 		return
 	}
 
 	if len(ids) == 0 {
-		utils.JSONResponse(&c.Controller, http.StatusOK, models.APIResponse{StatusCode: http.StatusOK, Message: fmt.Sprintf("No data found for the location: %s", location), Data: ids})
+		utils.JSONResponse(&c.Controller, http.StatusOK, models.APIResponse{Success: true, Message: fmt.Sprintf("No data found for the location: %s", location), StatusCode: http.StatusOK, Data: ids})
 		return
 	}
 
@@ -70,8 +70,9 @@ func (c *PropertyController) GetAllProperties() {
 
 	// send json response to the client
 	utils.JSONResponse(&c.Controller, http.StatusOK, models.APIResponse{
-		StatusCode: http.StatusOK,
+		Success:    true,
 		Message:    "Data fetched successfully",
+		StatusCode: http.StatusOK,
 		Data:       formatResponseData,
 	})
 }

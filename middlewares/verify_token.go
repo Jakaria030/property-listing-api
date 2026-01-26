@@ -14,8 +14,9 @@ func VerifyToken(c *context.Context) {
 	if xApiKey == "" || xApiKey != apiKey {
 		c.Output.SetStatus(http.StatusUnauthorized)
 		c.Output.JSON(map[string]interface{}{
-			"statusCode": http.StatusUnauthorized,
+			"success": false,
 			"message":    "Unauthorized: invalid API key",
+			"statusCode": http.StatusUnauthorized,
 		}, false, false)
 	}
 }

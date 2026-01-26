@@ -13,8 +13,9 @@ func main() {
 	beego.Get("/", func(c *context.Context) {
 		c.Output.SetStatus(http.StatusOK)
 		c.Output.JSON(map[string]interface{}{
-			"statusCode": http.StatusOK,
+			"success":    true,
 			"message":    "Welcome to Property Listing API",
+			"statusCode": http.StatusOK,
 		}, false, false)
 	})
 
