@@ -19,26 +19,26 @@ func (c *PropertyController) GetAllProperties() {
 	// grab location and check exist
 	location := c.Ctx.Input.Param(":location")
 	if location == "" {
-		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{StatusCode: http.StatusBadRequest, Message: "Location parameter is required", Data: nil})
+		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{StatusCode: http.StatusBadRequest, Message: "Location parameter is required"})
 		return
 	}
 
 	// check items query parameter is true or not
 	items, itemErr := c.GetBool("items")
 	if itemErr != nil || items != true {
-		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{StatusCode: http.StatusBadRequest, Message: "Items query parameter is required and must be true", Data: nil})
+		utils.JSONResponse(&c.Controller, http.StatusBadRequest, models.APIResponse{StatusCode: http.StatusBadRequest, Message: "Items query parameter is required and must be true"})
 		return
 	}
 
 	// call PropertyIDs function
 	ids, err := services.PropertyIDs(location)
 	if err != nil {
-		utils.JSONResponse(&c.Controller, err.StatusCode, models.APIResponse{StatusCode: err.StatusCode, Message: err.Err.Error(), Data: nil})
+		utils.JSONResponse(&c.Controller, err.StatusCode, models.APIResponse{StatusCode: err.StatusCode, Message: err.Err.Error()})
 		return
 	}
 
 	if len(ids) == 0 {
-		utils.JSONResponse(&c.Controller, http.StatusOK, models.APIResponse{StatusCode: http.StatusOK, Message: fmt.Sprintf("No data found for the location: %s", location), Data: nil})
+		utils.JSONResponse(&c.Controller, http.StatusOK, models.APIResponse{StatusCode: http.StatusOK, Message: fmt.Sprintf("No data found for the location: %s", location), Data: ids})
 		return
 	}
 
