@@ -14,7 +14,7 @@ func VerifyToken(c *context.Context) {
 		c.Output.JSON(map[string]interface{}{
 			"statusCode": 401,
 			"message":    "Unauthorized: invalid API key",
-			"data":       nil,
+			"Items":      nil,
 		}, false, false)
 	}
 }
